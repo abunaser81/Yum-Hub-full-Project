@@ -59,7 +59,7 @@ const Navbar = ({ setShowLogin }) => {
             onClick={() => setMenu("contact")}
             className={menu === "contact" ? "active" : ""}
           >
-            Contact Us
+            Contact Us</a></li><li><a href="/#developer-team" onClick={() => setMenu("developerTeam")} className={menu === "developerTeam" ? "active" : ""}>Developer Team
           </a>
         </li>
       </ul>
