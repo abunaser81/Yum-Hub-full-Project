@@ -32,7 +32,7 @@ const LoginPopup = ({ setShowLogin }) => {
     else{
       newUrl += "/api/user/register";
     }
-    const response = await axios.post(newUrl, data);
+    let response; try { response = await axios.post(newUrl, data); } catch (error) { alert("Server unavailable. Backend is not hosted yet, please try again later."); return; }
       if (response.data.success){
         setToken(response.data.token);
         localStorage.setItem("token",response.data.token);
