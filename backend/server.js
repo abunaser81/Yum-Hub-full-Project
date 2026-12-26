@@ -9,12 +9,12 @@ import 'dotenv/config'
 
 // app config
 const app =express()
-const port = 4000
+const port = process.env.PORT || 4000
 
 
 // middleare
 app.use(express.json())
-app.use(cors())
+app.use(cors({ origin: ["https://yum-hub-full-project-blue.vercel.app", "https://yum-hub-full-project.vercel.app", "http://localhost:5173", "http://localhost:5174"] }))
 //db conection
 connectDB();
 
