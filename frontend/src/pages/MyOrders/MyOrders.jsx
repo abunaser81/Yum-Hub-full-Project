@@ -2,7 +2,7 @@ import React,{useContext,useEffect,useState} from 'react'
 import './MyOrders.css'
 import axios from 'axios'
 import {StoreContext} from '../../context/StoreContext'
-import {assets} from '../../assets/assets'
+import assets from '../../assets/assets'
 import {useNavigate} from 'react-router-dom'
 const localOrders=()=>{try{return JSON.parse(localStorage.getItem('yumhub-orders')||'[]')}catch{return[]}}
 const idOf=o=>String(o.orderId||o._id||'')
