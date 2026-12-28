@@ -1,0 +1,13 @@
+.my-orders{margin:50px 0;min-height:60vh}
+.profile-card{display:flex;align-items:center;gap:20px;border:1px solid #eee;border-radius:12px;padding:22px;margin-bottom:35px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.profile-card img{width:54px;height:54px}
+.profile-card div{flex:1}.profile-card h1{font-size:28px;margin-bottom:5px}.profile-card p{color:#555;margin:3px 0}
+.profile-card button,.order-side button,.orders-empty button{background:tomato;color:#fff;border:0;padding:11px 22px;border-radius:6px;cursor:pointer}
+.my-orders h2{margin-bottom:20px}.orders-note{color:#666;margin-bottom:15px}
+.orders-list{display:flex;flex-direction:column;gap:18px}
+.order-card{display:grid;grid-template-columns:60px 1fr auto;gap:20px;align-items:center;border:1px solid tomato;border-radius:10px;padding:18px 22px;background:#fff}
+.order-card>img{width:48px}.order-main p{margin:5px 0;color:#444;word-break:break-word}.order-items{font-weight:600;color:#222!important;font-size:17px}
+.order-side{text-align:right;display:flex;flex-direction:column;gap:10px;align-items:flex-end}.order-amount{font-size:20px;font-weight:700}
+.status-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#1a7f37;margin-right:7px}
+.orders-empty{text-align:center;padding:50px 20px;border:1px dashed #ccc;border-radius:12px}.orders-empty button{margin-top:18px}
+@media(max-width:700px){.order-card{grid-template-columns:45px 1fr}.order-side{grid-column:2;align-items:flex-start;text-align:left}.profile-card{align-items:flex-start;flex-wrap:wrap}}
