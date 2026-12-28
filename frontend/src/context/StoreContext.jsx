@@ -1,88 +1,19 @@
-import {
-    createContext, useState
-} from 'react';
-import { food_list } from '../assets/assets';
-import { useEffect } from 'react';
+import {createContext,useState,useEffect} from 'react';
+import {food_list} from '../assets/assets';
 import axios from 'axios';
-
-
-export const StoreContext = createContext(null);
-
-export const StoreContextProvider = (props) => {
-    const [cartItems, setCartItems] = useState({});
-    const url = import.meta.env.VITE_API_URL || "http://localhost:4000";
-    // console.log(url);
-    // const url = "http://localhost:5174/"
-    const [token,setToken] = useState("");
-  const [foodList, setFoodList] = useState([]);
-  
-    const addToCart = async (itemId) => {
-        if (!cartItems[itemId]) {
-            setCartItems((prev) => ({ ...prev, [itemId]: 1 }));
-        }
-        else {
-            setCartItems((prev) => ({ ...prev, [itemId]: prev[itemId] + 1 }));
-        }
-        if(token){
-            await axios.post(`${url}/api/cart/add`,{itemId},{headers:{token}})
-
-    }
-}
-    const removeFromCart = (itemId) => {
-        setCartItems((prev) => ({ ...prev, [itemId]: prev[itemId] - 1 }))
-    }
-
-    const getTotalCartAmount = () => {
-        let totalAmount = 0;
-        for (const item in cartItems) {
-            if (cartItems[item] > 0) {
-                let itemInfo = food_list.find((product) => product._id === item);
-                // console.log(itemInfo);
-                
-                totalAmount += itemInfo?.price* cartItems[item];
-
-            }
-
-        }
-        return totalAmount;
-    }
-
-    const fetchFoodList = async () => {
-        const response = await axios.get(`${url}/api/food/list`);
-        setFoodList(response.data.data);
-    }
-
-    useEffect(() => {
-
-        async function loadData() {
-            await fetchFoodList();
-             if (localStorage.getItem("token")) {
-            setToken(localStorage.getItem("token"));
-        }
-        }
-        loadData();
-    }, []);
-    
-
-    const contextValue = {
-        food_list,
-        cartItems,
-        setCartItems,
-        addToCart,
-        removeFromCart,
-        getTotalCartAmount,
-        url,
-        token,
-        setToken,
-        foodList,
-    };
-
-    // Add your context values
-    return (
-        <StoreContext.Provider value={contextValue}>
-            {props.children}
-        </StoreContext.Provider>
-    );
-};
-
+export const StoreContext=createContext(null);
+export const StoreContextProvider=(props)=>{
+const [cartItems,setCartItems]=useState(()=>{try{return JSON.parse(localStorage.getItem('yumhub-cart')||'{}')}catch{return{}}});
+const url=import.meta.env.VITE_API_URL||'http://localhost:4000';
+const [token,setToken]=useState('');
+const [foodList,setFoodList]=useState([]);
+useEffect(()=>{try{localStorage.setItem('yumhub-cart',JSON.stringify(cartItems))}catch{}},[cartItems]);
+const addToCart=async(itemId)=>{setCartItems(prev=>({...prev,[itemId]:(prev[itemId]||0)+1}));if(token){try{await axios.post(`${url}/api/cart/add`,{itemId},{headers:{token}})}catch{}}};
+const removeFromCart=(itemId)=>{setCartItems(prev=>({...prev,[itemId]:Math.max(0,(prev[itemId]||0)-1)}))};
+const catalogue=[...foodList,...food_list];
+const getTotalCartAmount=()=>{let total=0;for(const id in cartItems){if(cartItems[id]>0){const item=catalogue.find(p=>String(p._id)===String(id));if(item)total+=Number(item.price||0)*cartItems[id]}}return total};
+const fetchFoodList=async()=>{try{const r=await axios.get(`${url}/api/food/list`,{timeout:10000});if(Array.isArray(r.data?.data))setFoodList(r.data.data)}catch{setFoodList([])}};
+useEffect(()=>{fetchFoodList();const saved=localStorage.getItem('token');if(saved)setToken(saved)},[]);
+const contextValue={food_list,cartItems,setCartItems,addToCart,removeFromCart,getTotalCartAmount,url,token,setToken,foodList};
+return(<StoreContext.Provider value={contextValue}>{props.children}</StoreContext.Provider>)};
 export default StoreContextProvider;
