@@ -33,3 +33,18 @@
 .place-order .cart-total button{
     margin-top: 30px;
 }
+.payment-title{margin-top:30px;margin-bottom:20px!important}
+.payment-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:15px}
+.payment-option{display:flex;gap:10px;align-items:flex-start;border:1px solid #c5c5c5;border-radius:8px;padding:14px;cursor:pointer;background:#fff}
+.payment-option.selected{border-color:tomato;background:#fff5f2;box-shadow:0 0 0 1px tomato}
+.payment-option input{width:auto!important;margin-top:4px;accent-color:tomato}
+.payment-option span{display:flex;flex-direction:column;gap:4px}
+.payment-option small{color:#666}
+.payment-fields{margin-top:5px}
+.demo-note{color:#666;font-size:13px;margin-bottom:15px}
+.place-order-error{color:#b00020;background:#fdecec;border:1px solid #f5c2c2;padding:10px;border-radius:6px}
+.place-order-success{max-width:560px;margin:120px auto;text-align:center;padding:40px 25px;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.place-order-success h1{color:#1a7f37;margin-bottom:15px}
+.place-order-success p{margin:10px 0}
+.place-order-success button{margin-top:20px;background:tomato;color:#fff;border:0;padding:12px 28px;border-radius:6px;cursor:pointer}
+@media(max-width:700px){.payment-options{grid-template-columns:1fr}}
