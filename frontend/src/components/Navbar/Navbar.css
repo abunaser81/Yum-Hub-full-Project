@@ -60,6 +60,13 @@
   min-height: 10px;
   background-color: #ff6e4e;
   border-radius: 5px;
+
+.navbar-profile{position:relative;cursor:pointer}
+.navbar-profile-dropdown{position:absolute;top:calc(100% + 10px);right:0;display:none;flex-direction:column;gap:10px;background:#fff2ef;padding:12px 25px;border-radius:4px;border:1px solid tomato;outline:2px solid white;list-style:none;z-index:10;min-width:150px}
+.navbar-profile:hover .navbar-profile-dropdown{display:flex}
+.navbar-profile-dropdown li{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}
+.navbar-profile-dropdown img{width:20px}
+.navbar-profile-dropdown li:hover{color:tomato}
 }
 .navbar-profile {
   position: relative;
