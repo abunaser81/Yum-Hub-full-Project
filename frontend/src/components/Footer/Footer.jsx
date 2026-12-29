@@ -16,7 +16,7 @@ const Footer = () => {
             </div>
         </div>
          <div className="footer-content-center">
-            <h2>COMPANY</h2>
+            <h2>Quick Links</h2>
             <ul>
               <li>Home</li>
               <li>About Us</li>
@@ -26,7 +26,7 @@ const Footer = () => {
         </div>
         <div className="footer-content-right">
             <h2>
-                GET IN
+                GET IN TOUCH
             </h2>
             <ul>
                 <li>01832617081</li>
@@ -39,7 +39,7 @@ const Footer = () => {
     </div>
     <hr />
     <p className="footer-copyright">
-        © 2025 Yum-Hub. All rights reserved.
+        © 2026 Yum-Hub. All rights reserved.
     </p>
     </div>
   )
